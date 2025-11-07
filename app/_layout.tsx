@@ -16,7 +16,14 @@ export default function RootLayout() {
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+        <Stack.Screen name="dish-details" options={{
+          title: 'Тағам туралы',
+          presentation: 'card'
+        }} />
+        <Stack.Screen name="add-dish" options={{
+          title: 'Жаңа тағам',
+          presentation: 'modal'
+        }} />
       </Stack>
       <StatusBar style="auto" />
     </ThemeProvider>

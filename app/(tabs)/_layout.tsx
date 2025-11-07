@@ -1,33 +1,52 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Home, ChefHat, BookText, TestTube, Plus } from 'lucide-react-native';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
+        tabBarActiveTintColor: '#3B82F6',
+        tabBarInactiveTintColor: '#6B7280',
         headerShown: false,
-        tabBarButton: HapticTab,
+        tabBarStyle: {
+          backgroundColor: '#fff',
+          borderTopColor: '#f0f0f0',
+        },
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Басты',
+          tabBarIcon: ({ color, size }) => <Home size={size} color={color} />,
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="dishes"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Тағамдар',
+          tabBarIcon: ({ color, size }) => <ChefHat size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="add-dish"
+        options={{
+          title: 'Қосу',
+          tabBarIcon: ({ color, size }) => <Plus size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="glossary"
+        options={{
+          title: 'Анықтама',
+          tabBarIcon: ({ color, size }) => <BookText size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="experiments"
+        options={{
+          title: 'Процестер',
+          tabBarIcon: ({ color, size }) => <TestTube size={size} color={color} />,
         }}
       />
     </Tabs>
